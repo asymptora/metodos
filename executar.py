@@ -39,16 +39,25 @@ def executar(caminho: Path) -> nbformat.NotebookNode:
 
 
 def textos(n: nbformat.NotebookNode) -> list[str]:
-    """O texto de cada saída. As figuras ficam de fora: os pixels mudam com as fontes da máquina."""
+    """O texto de cada saída. As figuras ficam de fora: os pixels mudam com as fontes da máquina.
+
+    O que a célula imprime pode chegar em um pedaço ou em vários, conforme a máquina: os
+    pedaços seguidos são um texto só.
+    """
     saidas = []
     for i, celula in enumerate(n.cells):
         if celula.cell_type != "code" or AMBIENTE in celula.source:
             continue
+        anterior = None
         for s in celula.outputs:
-            if s.output_type == "stream":
-                saidas.append(f"célula {i}, {s.name}: {s.text}")
+            impresso = s.name if s.output_type == "stream" else None
+            if impresso and impresso == anterior:
+                saidas[-1] += s.text
+            elif impresso:
+                saidas.append(f"célula {i}, {impresso}: {s.text}")
             elif "image/png" not in s.get("data", {}):
                 saidas.append(f"célula {i}: {s['data'].get('text/plain', '')}")
+            anterior = impresso
     return saidas
 
 
