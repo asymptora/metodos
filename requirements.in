@@ -1,0 +1,11 @@
+# Dependências diretas. O arquivo com versões e hashes, requirements.txt, sai daqui:
+#   uv pip compile requirements.in --generate-hashes --python-version 3.12 --python-platform linux -o requirements.txt
+# numpy, pandas e jsonschema seguem as versões do asymptora/dados, que o ambiente também executa.
+ipykernel
+jsonschema==4.26.0
+matplotlib
+nbclient
+nbconvert
+nbformat
+numpy==2.5.5
+pandas==3.1.2

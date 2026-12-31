@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+# Versões do asymptora/dados baixadas por leitura.py.
+.dados/
+# Notebooks em HTML, feitos por executar.py.
+/html/
