@@ -1,0 +1,68 @@
+# Testa a base e executa todos os notebooks do zero, em cada pull request, em cada push
+# na main e toda segunda-feira, para perceber se uma versão publicada deixou de rodar.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 11 * * 1"
+
+permissions: {}
+
+jobs:
+  notebooks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+
+      - name: Dependências
+        run: pip install --require-hashes -r requirements.txt
+
+      - name: Testes
+        run: python -m unittest discover -s testes -t . -v
+
+      # Núcleo novo, sem saída antiga. Para se um número mudar, se a comparação com o site
+      # não bater ou se o texto disser um número diferente do calculado.
+      - name: Notebooks do zero
+        run: python executar.py
+
+      - name: Versão em HTML
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: notebooks-html
+          path: html/
+          if-no-files-found: error
+
+  # Formato das mensagens (asymptora/dados, CONTRIBUTING.md).
+  mensagens:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Mensagens dos commits e título
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          CABECA: ${{ github.event.pull_request.head.sha }}
+          TITULO: ${{ github.event.pull_request.title }}
+        run: .github/scripts/confere-commits.sh "$BASE" "$CABECA" "$TITULO"

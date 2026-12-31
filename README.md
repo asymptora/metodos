@@ -1,0 +1,74 @@
+# Asymptora: métodos
+
+Notebooks que refazem os números do [www.asymptora.com](https://www.asymptora.com) a partir das séries públicas de [asymptora/dados](https://github.com/asymptora/dados), sem usar o código do site.
+
+Copyright (c) 2026 Higor Cazuza e Janaína Cazuza.
+
+## Notebooks
+
+| Notebook | Pergunta | Responsável |
+|---|---|---|
+| [Preço](notebooks/preco.ipynb) | Como o PLD se formou, e quanto a solar e a eólica capturaram no Nordeste? | Higor Cazuza |
+| [Hidrologia](notebooks/hidrologia.ipynb) | O armazenamento está fora do normal para a data? | Higor Cazuza |
+| [SIN no dia](notebooks/sin-no-dia.ipynb) | O que aconteceu em 29/12/2026, e quão incomum foi? | Higor Cazuza e Janaína Cazuza |
+
+Os três seguem a mesma ordem: pergunta, leitura, checagem, fórmula e cálculo, resultado, comparação com o site, sensibilidade, limites e ambiente.
+
+## Refazer
+
+Precisa de Python 3.12, git e internet na primeira vez, para baixar os dados.
+
+```bash
+git clone https://github.com/asymptora/metodos.git
+cd metodos
+python3.12 -m venv .venv && . .venv/bin/activate
+pip install --require-hashes -r requirements.txt
+python executar.py
+```
+
+O comando executa os três notebooks do zero, confere os resultados com os guardados e grava uma versão para leitura em `html/`.
+
+## O que garante que o resultado se repete
+
+| Parte | Como é fixada |
+|---|---|
+| Dados | Um commit do `asymptora/dados`, escrito inteiro no notebook. O git confere o conteúdo pelo hash, e um arquivo mudado depois de baixado é recusado |
+| Bibliotecas | Versão exata e hash de cada uma, em `requirements.txt` |
+| Sorteios | Semente escrita no notebook |
+| Resultado | Guardado no próprio notebook e comparado com o de uma execução nova |
+
+## O que é testado
+
+Em cada pull request, em cada mudança da `main` e toda segunda-feira, a automação executa tudo do zero. Ela para quando:
+
+- um indicador, uma faixa ou um ponto de gráfico difere do site em mais de 0,000001, salvo o que sai de sorteio, com a tolerância escrita no notebook;
+- falta comparar algum indicador ou gráfico da página;
+- um número escrito no texto não é o calculado;
+- o resultado guardado não é o desta execução;
+- o notebook sai do modelo ou importa o cálculo do site.
+
+Os testes em `testes/` põem erros de propósito e conferem que a comparação os percebe.
+
+**O que os testes não provam.** Eles conferem a conta, e não a escolha do método, que está discutida nas seções de sensibilidade e de limites de cada notebook. Um erro da fonte que a coleta não marcou passaria pelas duas contas.
+
+## Versões
+
+Cada notebook vale para a versão dos dados escrita nele. Notebook publicado não muda em silêncio: uma mudança sai como versão nova deste repositório, `vN.N`, com o que mudou.
+
+## Conferência pelo outro autor
+
+Nenhum notebook entra na `main` sem que o outro autor o execute na própria máquina e revise o cálculo e o texto. É conferência interna, e não revisão por pares.
+
+| Notebook | Versão | Quem refez | Data | Resultado |
+|---|---|---|---|---|
+| Preço | 1.0 | Janaína Cazuza | 30/12/2026 | No commit `f941715`, os números coincidem. No texto, pediu a fonte da diferença entre CMO e PLD e a contagem das horas fora do piso. |
+| Hidrologia | 1.0 | Janaína Cazuza | 30/12/2026 | No commit `f941715`, os números coincidem. No texto, corrigiu a leitura da Figura 1 e pediu a fonte de uma frase, que saiu. |
+| SIN no dia | 1.0 | Janaína Cazuza | 30/12/2026 | No commit `f941715`, os números coincidem. No texto, corrigiu as datas da seção 7.1. |
+
+## Licenças
+
+O código é MIT (`LICENSE`). Textos e figuras são CC BY 4.0. Os dados do ONS e da CCEE mantêm a licença da fonte, Creative Commons Atribuição.
+
+## Contribuir
+
+Valem as regras do [CONTRIBUTING.md do asymptora/dados](https://github.com/asymptora/dados/blob/main/CONTRIBUTING.md).
