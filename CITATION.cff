@@ -6,11 +6,11 @@ version: "1.0"
 date-released: 2026-12-31
 authors:
   - family-names: Cazuza
-    given-names: Higor Martins
+    given-names: Higor
     affiliation: Asymptora
     orcid: "https://orcid.org/0009-0003-0728-8764"
   - family-names: Cazuza
-    given-names: Janaína Padilha Ferreira Martins
+    given-names: Janaína
     affiliation: Asymptora
     orcid: "https://orcid.org/0009-0003-3695-8237"
 abstract: >-
@@ -39,8 +39,8 @@ references:
     title: "Asymptora: dados. Séries públicas do setor elétrico brasileiro"
     authors:
       - family-names: Cazuza
-        given-names: Higor Martins
+        given-names: Higor
       - family-names: Cazuza
-        given-names: Janaína Padilha Ferreira Martins
+        given-names: Janaína
     commit: e4e3a51f5f724fdd225a53ab5cf5441d3edfbfad
     repository-code: "https://github.com/asymptora/dados"
