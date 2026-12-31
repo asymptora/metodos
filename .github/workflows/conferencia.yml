@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "43 21 * * *" # 18h43 de Brasília
   workflow_dispatch:
+    inputs:
+      commit:
+        description: "Só para testar: confere os arquivos calculados deste commit do asymptora/dados, e não o site"
+        required: false
+        type: string
 
 permissions: {}
 
@@ -42,8 +47,10 @@ jobs:
 
       - name: Comparar
         id: comparar
+        env:
+          COMMIT: ${{ inputs.commit }}
         run: |
-          python diario.py --destino "$RUNNER_TEMP/ultima.json" 2>&1 | tee "$RUNNER_TEMP/saida.txt"
+          python diario.py ${COMMIT:+--commit "$COMMIT"} --destino "$RUNNER_TEMP/ultima.json" 2>&1 | tee "$RUNNER_TEMP/saida.txt"
         shell: bash
 
       # Com diferença, o resultado também é gravado: a página mostra o que não bateu.
@@ -52,14 +59,23 @@ jobs:
         run: |
           [ -f "$RUNNER_TEMP/ultima.json" ] || { echo "a comparação não terminou"; exit 1; }
           dia=$(jq -r '.conferido_em[:10]' "$RUNNER_TEMP/ultima.json")
-          git clone --quiet --depth 1 --branch conferencia "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git" "$RUNNER_TEMP/ramo"
+          endereco="https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git"
+          # Na primeira vez o ramo não existe: nasce sem o histórico do código. Se a rede falhar,
+          # o ls-remote falha, e o passo para antes de criar outro.
+          existe=$(git ls-remote --heads "$endereco" conferencia)
+          if [ -n "$existe" ]; then
+            git clone --quiet --depth 1 --branch conferencia "$endereco" "$RUNNER_TEMP/ramo"
+          else
+            git init --quiet --initial-branch conferencia "$RUNNER_TEMP/ramo"
+            git -C "$RUNNER_TEMP/ramo" remote add origin "$endereco"
+          fi
           cd "$RUNNER_TEMP/ramo"
           cp "$RUNNER_TEMP/ultima.json" ultima.json
           mkdir -p "${dia:0:4}" && cp ultima.json "${dia:0:4}/$dia.json"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || { git commit --quiet -m "conferência de $dia"; git push --quiet; }
+          git diff --cached --quiet || { git commit --quiet -m "conferência de $dia"; git push --quiet origin conferencia; }
 
       - name: Avisar
         if: always() && steps.comparar.outcome != 'skipped'
