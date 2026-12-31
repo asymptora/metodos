@@ -63,6 +63,12 @@ O resultado fica no ramo [`conferencia`](https://github.com/asymptora/metodos/tr
 
 Cada notebook vale para a versão dos dados escrita nele. Notebook publicado não muda em silêncio: uma mudança sai como versão nova deste repositório, `vN.N`, com o que mudou.
 
+## Citar
+
+O arquivo [`CITATION.cff`](CITATION.cff) traz a citação, com os dois autores. Cite a versão que usou.
+
+**In English.** Five notebooks that recompute, from public data and without the website's code, the figures shown on Asymptora's panels of the Brazilian power sector. The notebooks are in Portuguese.
+
 ## Conferência pelo outro autor
 
 Nenhum notebook entra na `main` sem que o outro autor o execute na própria máquina e revise o cálculo e o texto. É conferência interna, e não revisão por pares.
