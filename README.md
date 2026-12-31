@@ -66,8 +66,8 @@ Nenhum notebook entra na `main` sem que o outro autor o execute na própria máq
 | Preço | 1.0 | Janaína Cazuza | 30/12/2026 | No commit `f941715`, os números coincidem. No texto, pediu a fonte da diferença entre CMO e PLD e a contagem das horas fora do piso. |
 | Hidrologia | 1.0 | Janaína Cazuza | 30/12/2026 | No commit `f941715`, os números coincidem. No texto, corrigiu a leitura da Figura 1 e pediu a fonte de uma frase, que saiu. |
 | SIN no dia | 1.0 | Janaína Cazuza | 30/12/2026 | No commit `f941715`, os números coincidem. No texto, corrigiu as datas da seção 7.1. |
-| Operação e rede | 1.0 | Higor Cazuza | a registrar | |
-| Distribuição | 1.0 | Higor Cazuza | a registrar | |
+| Operação e rede | 1.0 | Higor Cazuza | 31/12/2026 | No commit `a53223b`, os números coincidem. No texto, pediu cinco ajustes, entre eles o teste dos três campos do corte em 365 dias. |
+| Distribuição | 1.0 | Higor Cazuza | 31/12/2026 | No commit `a53223b`, os números coincidem. Sem ajuste no texto. Os itens do Prodist não foram conferidos no original. |
 
 ## Licenças
 
