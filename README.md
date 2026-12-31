@@ -16,6 +16,14 @@ Copyright (c) 2026 Higor Cazuza e Janaína Cazuza.
 
 Todos seguem a mesma ordem: pergunta, leitura, checagem, fórmula e cálculo, resultado, comparação com o site, sensibilidade, limites e ambiente.
 
+## Registros
+
+Um teste de hipótese só é confirmatório quando a pergunta, os dados e a regra foram escritos antes. O registro é depositado no Zenodo antes do primeiro dado, junto com o cálculo, e não muda depois.
+
+| Registro | Pergunta | Responsável |
+|---|---|---|
+| [Revisão dos cortes](registros/revisao-dos-cortes.md) | A primeira publicação dos cortes subestima o valor consolidado? | Janaína Cazuza |
+
 ## Refazer
 
 Precisa de Python 3.12, git e internet na primeira vez, para baixar os dados.
