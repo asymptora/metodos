@@ -10,9 +10,11 @@ Copyright (c) 2026 Higor Cazuza e Janaína Cazuza.
 |---|---|---|
 | [Preço](notebooks/preco.ipynb) | Como o PLD se formou, e quanto a solar e a eólica capturaram no Nordeste? | Higor Cazuza |
 | [Hidrologia](notebooks/hidrologia.ipynb) | O armazenamento está fora do normal para a data? | Higor Cazuza |
+| [Operação e rede](notebooks/operacao-e-rede.ipynb) | Quanta flexibilidade o sistema precisou, e o que limitou a geração eólica e solar? | Janaína Cazuza |
+| [Distribuição](notebooks/distribuicao.ipynb) | A qualidade do fornecimento está dentro do limite regulado? | Janaína Cazuza |
 | [SIN no dia](notebooks/sin-no-dia.ipynb) | O que aconteceu em 29/12/2026, e quão incomum foi? | Higor Cazuza e Janaína Cazuza |
 
-Os três seguem a mesma ordem: pergunta, leitura, checagem, fórmula e cálculo, resultado, comparação com o site, sensibilidade, limites e ambiente.
+Todos seguem a mesma ordem: pergunta, leitura, checagem, fórmula e cálculo, resultado, comparação com o site, sensibilidade, limites e ambiente.
 
 ## Refazer
 
@@ -26,7 +28,7 @@ pip install --require-hashes -r requirements.txt
 python executar.py
 ```
 
-O comando executa os três notebooks do zero, confere os resultados com os guardados e grava uma versão para leitura em `html/`.
+O comando executa todos os notebooks do zero, confere os resultados com os guardados e grava uma versão para leitura em `html/`.
 
 ## O que garante que o resultado se repete
 
@@ -64,10 +66,12 @@ Nenhum notebook entra na `main` sem que o outro autor o execute na própria máq
 | Preço | 1.0 | Janaína Cazuza | 30/12/2026 | No commit `f941715`, os números coincidem. No texto, pediu a fonte da diferença entre CMO e PLD e a contagem das horas fora do piso. |
 | Hidrologia | 1.0 | Janaína Cazuza | 30/12/2026 | No commit `f941715`, os números coincidem. No texto, corrigiu a leitura da Figura 1 e pediu a fonte de uma frase, que saiu. |
 | SIN no dia | 1.0 | Janaína Cazuza | 30/12/2026 | No commit `f941715`, os números coincidem. No texto, corrigiu as datas da seção 7.1. |
+| Operação e rede | 1.0 | Higor Cazuza | 31/12/2026 | No commit `a53223b`, os números coincidem. No texto, pediu cinco ajustes, entre eles o teste dos três campos do corte em 365 dias. |
+| Distribuição | 1.0 | Higor Cazuza | 31/12/2026 | No commit `a53223b`, os números coincidem. Sem ajuste no texto. Os itens do Prodist não foram conferidos no original. |
 
 ## Licenças
 
-O código é MIT (`LICENSE`). Textos e figuras são CC BY 4.0. Os dados do ONS e da CCEE mantêm a licença da fonte, Creative Commons Atribuição.
+O código é MIT (`LICENSE`). Textos e figuras são CC BY 4.0. Os dados do ONS e da CCEE mantêm a licença da fonte, Creative Commons Atribuição. Os da ANEEL, e as séries derivadas deles, seguem a Open Database License (ODbL) 1.0.
 
 ## Contribuir
 
