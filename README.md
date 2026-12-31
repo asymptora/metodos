@@ -51,6 +51,12 @@ Em cada pull request, em cada mudança da `main` e toda segunda-feira, a automa�
 
 Os testes em `testes/` põem erros de propósito e conferem que a comparação os percebe.
 
+## Conferência diária com o site
+
+Todo dia, às 18h43 de Brasília, `python diario.py` baixa os arquivos que o [www.asymptora.com](https://www.asymptora.com) mostra e refaz a conta dos cinco notebooks para a data e a versão dos dados que cada página declara. Só rodam as células de que a comparação depende: as figuras, a sensibilidade e os números do texto são da data do notebook.
+
+O resultado fica no ramo [`conferencia`](https://github.com/asymptora/metodos/tree/conferencia), um arquivo por dia, e aparece na página [Método](https://www.asymptora.com/metodo/). Uma diferença acima de 0,000001, ou uma conta que não termina, abre uma issue. O intervalo da rampa sai de sorteio e tem a tolerância escrita no notebook.
+
 **O que os testes não provam.** Eles conferem a conta, e não a escolha do método, que está discutida nas seções de sensibilidade e de limites de cada notebook. Um erro da fonte que a coleta não marcou passaria pelas duas contas.
 
 ## Versões

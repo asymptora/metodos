@@ -1,0 +1,73 @@
+# Compara, todo dia, a conta dos notebooks com o que o site mostra (diario.py) e grava o
+# resultado no ramo `conferencia`, de onde a página Método o lê. Abre uma issue quando algo
+# difere, e a fecha quando volta a bater. Fora da hora cheia e depois das coletas das 13h.
+name: conferencia
+
+on:
+  schedule:
+    - cron: "43 21 * * *" # 18h43 de Brasília
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: conferencia
+  cancel-in-progress: false
+
+jobs:
+  comparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITULO: "Conferência diária: o notebook e o site não batem"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+
+      - name: Dependências
+        run: pip install --require-hashes -r requirements.txt
+
+      - name: Comparar
+        id: comparar
+        run: |
+          python diario.py --destino "$RUNNER_TEMP/ultima.json" 2>&1 | tee "$RUNNER_TEMP/saida.txt"
+        shell: bash
+
+      # Com diferença, o resultado também é gravado: a página mostra o que não bateu.
+      - name: Gravar no ramo conferencia
+        if: always() && steps.comparar.outcome != 'skipped'
+        run: |
+          [ -f "$RUNNER_TEMP/ultima.json" ] || { echo "a comparação não terminou"; exit 1; }
+          dia=$(jq -r '.conferido_em[:10]' "$RUNNER_TEMP/ultima.json")
+          git clone --quiet --depth 1 --branch conferencia "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git" "$RUNNER_TEMP/ramo"
+          cd "$RUNNER_TEMP/ramo"
+          cp "$RUNNER_TEMP/ultima.json" ultima.json
+          mkdir -p "${dia:0:4}" && cp ultima.json "${dia:0:4}/$dia.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || { git commit --quiet -m "conferência de $dia"; git push --quiet; }
+
+      - name: Avisar
+        if: always() && steps.comparar.outcome != 'skipped'
+        run: |
+          aberta=$(gh issue list --state open --search "in:title \"$TITULO\"" --json number --jq '.[0].number // empty')
+          if [ "${{ steps.comparar.outcome }}" = success ]; then
+            [ -z "$aberta" ] || gh issue close "$aberta" --comment "Voltou a bater nesta execução: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          else
+            { echo "Resultado de $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; echo; echo '```'; tail -20 "$RUNNER_TEMP/saida.txt"; echo '```'; } > "$RUNNER_TEMP/aviso.md"
+            if [ -z "$aberta" ]; then gh issue create --title "$TITULO" --body-file "$RUNNER_TEMP/aviso.md"; else gh issue comment "$aberta" --body-file "$RUNNER_TEMP/aviso.md"; fi
+          fi

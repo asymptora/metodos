@@ -47,6 +47,12 @@ def baixar(commit: str) -> Path:
     return raiz
 
 
+def ultima_versao() -> str:
+    """O commit mais novo da main do asymptora/dados."""
+    saida = subprocess.run(["git", "ls-remote", ENDERECO, "refs/heads/main"], check=True, capture_output=True, text=True).stdout
+    return saida.split()[0]
+
+
 def ler(raiz: Path, serie: str, desde: int | None = None) -> pd.DataFrame:
     """As linhas de uma série ("ons/cmo-horario"), do ano `desde` em diante.
 
@@ -85,6 +91,8 @@ def arquivo_do_site(raiz: Path, pagina: str) -> dict:
     Ele é gerado em outro processo, pelo mesmo comando da montagem do site. O notebook
     só lê o resultado, para comparar: não importa nem lê o código daquele cálculo.
     """
+    if pasta := os.environ.get("METODOS_SITE"):  # a conferência diária traz o arquivo do site no ar
+        return json.loads((Path(pasta) / f"{pagina}.json").read_text(encoding="utf-8"))
     destino = raiz.parent / f"site-{raiz.name}"
     if not (destino / f"{pagina}.json").exists():
         subprocess.run(
@@ -99,4 +107,6 @@ def arquivo_do_site(raiz: Path, pagina: str) -> dict:
 
 def dia_fechado(raiz: Path, dia: str) -> dict:
     """O arquivo publicado da página de um dia, dias/AAAA-MM-DD.json."""
+    if pasta := os.environ.get("METODOS_SITE"):
+        return json.loads((Path(pasta) / f"{dia}.json").read_text(encoding="utf-8"))
     return json.loads((raiz / "dias" / f"{dia}.json").read_text(encoding="utf-8"))

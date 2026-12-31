@@ -5,7 +5,10 @@ Não há fórmula de indicador aqui. Uma diferença acima da tolerância para a 
 
 from __future__ import annotations
 
+import json
+import os
 from collections.abc import Iterable
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -14,6 +17,13 @@ import pandas as pd
 #: mesmo arredondado é de meia unidade da sexta casa; o resto é folga de ponto flutuante.
 TOLERANCIA = 1e-6
 _CAMPOS = ("minimo", "mediana", "maximo", "amostra")
+
+
+def _registrar(linhas: list[dict]) -> None:
+    """Anota o que foi comparado, quando a conferência diária (diario.py) pede."""
+    if arquivo := os.environ.get("METODOS_REGISTRO"):
+        with Path(arquivo).open("a", encoding="utf-8") as destino:
+            destino.writelines(json.dumps(linha, ensure_ascii=False) + "\n" for linha in linhas)
 
 
 def _vetor(valores: Iterable) -> np.ndarray:
@@ -50,6 +60,7 @@ def indicadores(site: dict, refeitos: dict[str, dict]) -> pd.DataFrame:
             publicados.append(ref["posicao"]["percentil"])
             meus.append(r["percentil"])
         linhas.append({"indicador": nome, "refeito": r["valor"], "no site": s["valor"]} | {k: v for k, v in _linha(nome, meus, publicados).items() if k != "item"})
+    _registrar([{"item": l["indicador"], "refeito": float(l["refeito"]), "valores": l["valores"], "maior_diferenca": l["maior diferença"], "sorteio": False} for l in linhas])
     return pd.DataFrame(linhas).set_index("indicador")
 
 
@@ -71,6 +82,8 @@ def graficos(site: dict, refeitos: dict[str, dict[str, Iterable]], tolerancias: 
             raise AssertionError(f"{nome}: séries {sorted(series)} aqui e {sorted(publicadas)} no site")
         partes = [_linha(f"{nome}, {i}", series[i], publicadas[i], tolerancias.get((nome, i), TOLERANCIA)) for i in publicadas]
         linhas.append({"gráfico": nome, "séries": len(partes), "valores": sum(p["valores"] for p in partes), "vazios": sum(p["vazios"] for p in partes), "maior diferença": max(p["maior diferença"] for p in partes)})
+    com_sorteio = {g for g, _ in tolerancias}
+    _registrar([{"item": l["gráfico"], "valores": l["valores"], "maior_diferenca": l["maior diferença"], "sorteio": l["gráfico"] in com_sorteio} for l in linhas])
     return pd.DataFrame(linhas).set_index("gráfico")
 
 
