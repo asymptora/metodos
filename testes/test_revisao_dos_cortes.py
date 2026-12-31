@@ -35,6 +35,12 @@ def tabela(mudancas: list[float], pular: tuple[int, ...] = ()) -> pd.DataFrame:
     return pd.DataFrame(linhas, columns=["data", "fonte", "coletado_em", "valor_mwh", "valor_final_mwh"])
 
 
+def revisoes(arquivos: list[tuple]) -> pd.DataFrame:
+    """As linhas de revisoes/ para cada arquivo mudado: duas séries, com três grandezas cada uma."""
+    linhas = [(momento, fonte, serie, arquivo, dias, grandeza) for momento, fonte, arquivo, dias in arquivos for serie in ("cortes-horario", "cortes-usina-diario") for grandeza in "abc"]
+    return pd.DataFrame(linhas, columns=["detectada_em", "conjunto", "serie", "arquivo", "dias_alterados", "grandeza"])
+
+
 DEPOIS = quando(DEPOSITO, 90)
 
 
@@ -72,9 +78,16 @@ class Registro(unittest.TestCase):
 
     def test_republicacao_geral_marca_so_os_dias_abertos(self):
         dias, _ = registro.amostra(tabela([1.0] * 30), DEPOSITO, DEPOIS)
-        revisoes = pd.DataFrame({"serie": ["cortes-horario", "cortes-horario"], "dias_alterados": [900, 15], "detectada_em": [quando(date(2030, 1, 10), 0), quando(date(2030, 1, 25), 0)]})
-        marcados = dias.data[registro.com_republicacao_geral(dias, revisoes)]
+        # O ONS publica um arquivo por mês e por fonte, e cada linha de revisoes/ é de um arquivo e de uma grandeza.
+        geral = [(quando(date(2030, 1, 10), 0), fonte, f"{fonte}_2029_{mes:02d}", 20) for fonte in ("eolica", "solar") for mes in (11, 12)]
+        marcados = dias.data[registro.com_republicacao_geral(dias, revisoes(geral))]
         self.assertEqual((marcados.min(), marcados.max()), (date(2030, 1, 2), date(2030, 1, 8)))
+
+    def test_um_mes_inteiro_sozinho_nao_e_republicacao_geral(self):
+        dias, _ = registro.amostra(tabela([1.0] * 30), DEPOSITO, DEPOIS)
+        momento = quando(date(2030, 1, 10), 0)
+        um_mes = revisoes([(momento, fonte, f"{fonte}_2029_12", 31) for fonte in ("eolica", "solar")])
+        self.assertFalse(registro.com_republicacao_geral(dias, um_mes).any(), "as duas fontes, as duas grandezas e a série por usina repetem os mesmos dias")
 
     def test_a_regra_e_a_do_texto(self):
         self.assertEqual([registro.decidir(n) for n in (19, 20)], ["a hipótese não se sustenta", "a hipótese se sustenta"])

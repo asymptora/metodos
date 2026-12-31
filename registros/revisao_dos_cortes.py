@@ -90,9 +90,16 @@ def amostra(valores: pd.DataFrame, deposito: date, verificado_em: pd.Timestamp, 
 
 
 def com_republicacao_geral(dias: pd.DataFrame, revisoes: pd.DataFrame) -> pd.Series:
-    """Quais dias tiveram uma republicação geral entre a primeira coleta e o sétimo dia."""
-    cortes = revisoes[revisoes.serie.str.contains("cortes") & (revisoes.dias_alterados > REPUBLICACAO_GERAL)]
-    momentos = list(cortes.detectada_em.unique())
+    """Quais dias tiveram uma republicação geral entre a primeira coleta e o sétimo dia.
+
+    O ONS publica um arquivo por mês e por fonte, e cada linha de revisoes/ é de um arquivo e de uma
+    grandeza. Os dias de uma coleta são a soma dos arquivos de uma fonte, com a maior grandeza de cada
+    arquivo. A série por usina fica fora, porque repete os mesmos dias.
+    """
+    cortes = revisoes[revisoes.serie == "cortes-horario"]
+    por_arquivo = cortes.groupby(["detectada_em", "conjunto", "arquivo"]).dias_alterados.max()
+    por_coleta = por_arquivo.groupby(level=["detectada_em", "conjunto"]).sum().groupby(level="detectada_em").max()
+    momentos = list(por_coleta[por_coleta > REPUBLICACAO_GERAL].index)
     return dias.apply(lambda d: any(d.primeira_coleta < m <= d.fim for m in momentos), axis=1)
 
 

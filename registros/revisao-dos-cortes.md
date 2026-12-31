@@ -5,7 +5,7 @@
 | **Responsável** | Janaína Cazuza |
 | **Conferência** | Higor Cazuza, antes do depósito |
 | **Natureza** | Confirmatório. A pergunta, os dados, a regra e o cálculo ficam escritos antes do primeiro dado |
-| **Data que vale** | A do depósito no Zenodo |
+| **Data que vale** | A do depósito no Zenodo, no horário de Brasília. O Zenodo mostra a hora em UTC, três horas à frente |
 | **Cálculo** | [`revisao_dos_cortes.py`](revisao_dos_cortes.py), depositado junto |
 
 ## Pergunta
@@ -63,7 +63,7 @@ Por isso, esperamos que a hipótese se sustente. O teste é menos severo do que 
 ## O que pode enganar
 
 - **Dias vizinhos parecidos.** Uma mesma correção do ONS costuma mudar vários dias. Os 30 dias valem então menos do que 30 dias independentes. Se a correlação entre dias vizinhos fosse de 0,3, a chance de 20 ou mais sem haver direção passaria de 4,9% para 11,3%. Com 0,5, para 17,2%. A correlação real não é conhecida, e será medida se houver altas e quedas.
-- **Republicação geral.** Se uma coleta mudar mais de 31 dias de operação de uma vez, ela é relatada. A contagem sai com e sem os dias em que ela ocorreu entre a primeira coleta e o sétimo dia. A regra vale para a contagem com todos.
+- **Republicação geral.** Se uma coleta mudar mais de 31 dias de operação de uma vez, na eólica ou na solar, ela é relatada. O ONS publica um arquivo por mês, e os dias são a soma dos arquivos mudados. A contagem sai com e sem os dias em que ela ocorreu entre a primeira coleta e o sétimo dia. A regra vale para a contagem com todos.
 - **Hora da primeira coleta.** Quanto mais tarde a primeira coleta, menor a revisão que sobra para ver. Uma falha da coleta reduz a revisão medida.
 - **Os valores aparecem no site todos os dias.** Vamos ver o resultado se formar. A amostra não encurta nem se alonga por causa disso.
 - **Uma época só.** São 30 dias do verão. O resultado não vale, sozinho, para outros meses.
