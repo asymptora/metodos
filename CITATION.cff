@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "Se usar estes notebooks, cite a versão que usou."
+type: software
+title: "Asymptora: métodos. Notebooks que refazem os números dos painéis do setor elétrico brasileiro"
+version: "1.0"
+date-released: 2026-12-31
+authors:
+  - family-names: Cazuza
+    given-names: Higor Martins
+    affiliation: Asymptora
+    orcid: "https://orcid.org/0009-0003-0728-8764"
+  - family-names: Cazuza
+    given-names: Janaína Padilha Ferreira Martins
+    affiliation: Asymptora
+    orcid: "https://orcid.org/0009-0003-3695-8237"
+abstract: >-
+  Five Jupyter notebooks that independently recompute the figures shown on Asymptora's panels of the
+  Brazilian power sector: short-term prices and capture rates, net load, ramps and curtailment, stored
+  energy and natural energy inflow, continuity of supply (DEC and FEC), and the daily summary of the
+  national interconnected system (SIN). Each notebook states its question, reads the public series of
+  asymptora/dados at an exact commit, rewrites the formulas without importing the website's code,
+  compares every value with the published one, and discusses sensitivity and limits. The notebooks are
+  in Portuguese. Code is under the MIT license; text and figures are under CC BY 4.0. Data from ONS,
+  CCEE and ANEEL keep the license of their source.
+keywords:
+  - Brazilian power sector
+  - electricity prices
+  - curtailment
+  - hydropower storage
+  - reproducible research
+  - setor elétrico brasileiro
+  - PLD
+  - cortes de geração
+license: MIT
+url: "https://www.asymptora.com/metodo/"
+repository-code: "https://github.com/asymptora/metodos"
+references:
+  - type: data
+    title: "Asymptora: dados. Séries públicas do setor elétrico brasileiro"
+    authors:
+      - family-names: Cazuza
+        given-names: Higor Martins
+      - family-names: Cazuza
+        given-names: Janaína Padilha Ferreira Martins
+    commit: e4e3a51f5f724fdd225a53ab5cf5441d3edfbfad
+    repository-code: "https://github.com/asymptora/dados"
