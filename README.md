@@ -1,28 +1,51 @@
 # Asymptora: métodos
 
-Notebooks que refazem os números do [www.asymptora.com](https://www.asymptora.com) a partir das séries públicas de [asymptora/dados](https://github.com/asymptora/dados), sem usar o código do site.
+[![ci](https://github.com/asymptora/metodos/actions/workflows/ci.yml/badge.svg)](https://github.com/asymptora/metodos/actions/workflows/ci.yml)
+
+Cinco notebooks que refazem, por outro caminho, os números dos painéis do
+[www.asymptora.com](https://www.asymptora.com), a partir das séries públicas de
+[asymptora/dados](https://github.com/asymptora/dados). Cada um parte de uma pergunta, mostra a conta, compara o
+resultado com o site e mede o quanto a conclusão depende das escolhas feitas.
+
+**In English.** Five notebooks that recompute, from public data and without the website's code, the figures shown
+on Asymptora's panels of the Brazilian power sector. Each one states a question, rewrites the formulas, compares
+every value with the published one and tests how far the conclusion depends on the choices made. The repository
+also holds the preregistration of our first confirmatory study. The notebooks are in Portuguese.
 
 Copyright (c) 2026 Higor Cazuza e Janaína Cazuza.
 
-## Notebooks
+## Por que refazer a própria conta
 
-| Notebook | Pergunta | Responsável |
-|---|---|---|
-| [Preço](notebooks/preco.ipynb) | Como o PLD se formou, e quanto a solar e a eólica capturaram no Nordeste? | Higor Cazuza |
-| [Hidrologia](notebooks/hidrologia.ipynb) | O armazenamento está fora do normal para a data? | Higor Cazuza |
-| [Operação e rede](notebooks/operacao-e-rede.ipynb) | Quanta flexibilidade o sistema precisou, e o que limitou a geração eólica e solar? | Janaína Cazuza |
-| [Distribuição](notebooks/distribuicao.ipynb) | A qualidade do fornecimento está dentro do limite regulado? | Janaína Cazuza |
-| [SIN no dia](notebooks/sin-no-dia.ipynb) | O que aconteceu em 29/12/2026, e quão incomum foi? | Higor Cazuza e Janaína Cazuza |
+Um teste automático diz que o programa faz o que o autor quis. Ele não diz se o autor entendeu a fonte nem se
+escreveu a fórmula certa. Para isso, a conta é feita duas vezes, em códigos separados: uma no
+`asymptora/dados`, que alimenta o site, e outra aqui, escrita de novo desde as séries. Se as duas divergem, há
+erro em pelo menos uma, e a automação para.
 
-Todos seguem a mesma ordem: pergunta, leitura, checagem, fórmula e cálculo, resultado, comparação com o site, sensibilidade, limites e ambiente.
+O segundo motivo é a escolha. Quase todo número depende de uma janela, de um peso ou de um campo da fonte. A
+seção de sensibilidade de cada notebook muda essas escolhas uma a uma e diz o que se mantém. O que não se
+mantém também é dito.
 
-## Registros
+## O que cada notebook responde
 
-Um teste de hipótese só é confirmatório quando a pergunta, os dados e a regra foram escritos antes. O registro é depositado no Zenodo antes do primeiro dado, junto com o cálculo, e não muda depois.
+| Notebook | Pergunta | O que resiste às mudanças | O que não resiste |
+|---|---|---|---|
+| [Preço](notebooks/preco.ipynb) | Como o PLD se formou, e quanto a solar e a eólica capturaram no Nordeste? | A solar capturou menos que a média nos 12 meses de 2026 | A vantagem da eólica, de 2,4% em 30 dias, muda de lado em janelas maiores |
+| [Hidrologia](notebooks/hidrologia.ipynb) | O armazenamento está fora do normal para a data? | Está muito acima da mediana, com qualquer referência testada | "O maior para a data" vale para dez ou 15 anos, e não para 20 ou 26 |
+| [Operação e rede](notebooks/operacao-e-rede.ipynb) | Quanta flexibilidade o sistema precisou, e o que limitou a geração eólica e solar? | O corte veio sobretudo de sobra de energia, pela classificação do ONS | A ordem dos submercados pela parcela cortada muda com a janela |
+| [Distribuição](notebooks/distribuicao.ipynb) | A qualidade do fornecimento está dentro do limite regulado? | A média do Brasil cabe no limite, e 23,0% dos consumidores estavam em conjuntos que não cabiam em 2025 | A posição de cada estado depende do período |
+| [SIN no dia](notebooks/sin-no-dia.ipynb) | O que aconteceu em 29/12/2026, e quão incomum foi? | O preço no piso nas 24 horas e o reservatório muito acima da mediana | A posição do corte, que a fonte ainda revisa |
 
-| Registro | Pergunta | Responsável |
-|---|---|---|
-| [Revisão dos cortes](registros/revisao-dos-cortes.md) | A primeira publicação dos cortes subestima o valor consolidado? | Janaína Cazuza |
+Os números são da versão 1.0, com os dados de 30/12/2026. Operação e rede e Distribuição são de Janaína Cazuza;
+Preço e Hidrologia, de Higor Cazuza; SIN no dia, dos dois. São trabalhos descritivos e exploratórios: nenhuma
+hipótese foi registrada antes de ver os dados, e nenhum deles afirma causa.
+
+O motivo de cada escolha de método está em [`docs/metodologia.md`](docs/metodologia.md).
+
+## Ler sem instalar nada
+
+Os notebooks estão guardados com os resultados. O GitHub mostra texto, conta, figuras e tabelas ao abrir o
+arquivo. Todos têm as mesmas nove seções: pergunta, leitura dos dados, checagem, fórmulas e cálculo, resultados,
+comparação com o site, sensibilidade, limites, ambiente e referências.
 
 ## Refazer
 
@@ -36,7 +59,10 @@ pip install --require-hashes -r requirements.txt
 python executar.py
 ```
 
-O comando executa todos os notebooks do zero, confere os resultados com os guardados e grava uma versão para leitura em `html/`.
+O comando executa todos os notebooks do zero, confere os resultados com os guardados e grava uma versão para
+leitura em `html/`. Medido em 31/12/2026, em um notebook com 8 processadores lógicos e 13 GB de memória: 30
+segundos para instalar e pouco mais de dois minutos para baixar os dados e executar tudo. O ambiente ocupa cerca
+de 380 MB. Não precisa de placa de vídeo nem de cadastro.
 
 ## O que garante que o resultado se repete
 
@@ -67,15 +93,17 @@ O resultado fica no ramo [`conferencia`](https://github.com/asymptora/metodos/tr
 
 **O que os testes não provam.** Eles conferem a conta, e não a escolha do método, que está discutida nas seções de sensibilidade e de limites de cada notebook. Um erro da fonte que a coleta não marcou passaria pelas duas contas.
 
+## Registros
+
+Um teste de hipótese só é confirmatório quando a pergunta, os dados e a regra foram escritos antes. O registro é depositado no Zenodo antes do primeiro dado, junto com o cálculo, e não muda depois.
+
+| Registro | Pergunta | Responsável |
+|---|---|---|
+| [Revisão dos cortes](registros/revisao-dos-cortes.md) | A primeira publicação dos cortes subestima o valor consolidado? | Janaína Cazuza |
+
 ## Versões
 
 Cada notebook vale para a versão dos dados escrita nele. Notebook publicado não muda em silêncio: uma mudança sai como versão nova deste repositório, `vN.N`, com o que mudou.
-
-## Citar
-
-O arquivo [`CITATION.cff`](CITATION.cff) traz a citação, com os dois autores. Cite a versão que usou.
-
-**In English.** Five notebooks that recompute, from public data and without the website's code, the figures shown on Asymptora's panels of the Brazilian power sector. The notebooks are in Portuguese.
 
 ## Conferência pelo outro autor
 
@@ -89,10 +117,34 @@ Nenhum notebook entra na `main` sem que o outro autor o execute na própria máq
 | Operação e rede | 1.0 | Higor Cazuza | 31/12/2026 | No commit `a53223b`, os números coincidem. No texto, pediu cinco ajustes, entre eles o teste dos três campos do corte em 365 dias. |
 | Distribuição | 1.0 | Higor Cazuza | 31/12/2026 | No commit `a53223b`, os números coincidem. Sem ajuste no texto. Os itens do Prodist não foram conferidos no original. |
 
+## Onde está cada coisa
+
+| Arquivo | O que faz |
+|---|---|
+| `notebooks/` | Os cinco notebooks, com os resultados |
+| [`registros/`](registros/) | Hipóteses registradas antes do dado, com o cálculo |
+| [`docs/metodologia.md`](docs/metodologia.md) | As escolhas de método e os motivos |
+| `leitura.py` | Baixa uma versão exata dos dados e recusa arquivo mudado |
+| `conferencia.py` | Compara com o site e com os números escritos no texto |
+| `apresentacao.py` | Formato de números, tabelas e figuras |
+| `executar.py` | Executa tudo do zero |
+| `diario.py` | Repete a comparação, todo dia, com o que o site mostra |
+| `testes/` | Testes da comparação, da leitura e da forma dos notebooks |
+
+Nenhuma fórmula de indicador fica fora dos notebooks. Quem lê encontra a conta inteira na página que está lendo.
+
+## Citar
+
+O arquivo [`CITATION.cff`](CITATION.cff) traz a citação, com os dois autores. Cite a versão que usou.
+
 ## Licenças
 
 O código é MIT (`LICENSE`). Textos e figuras são CC BY 4.0. Os dados do ONS e da CCEE mantêm a licença da fonte, Creative Commons Atribuição. Os da ANEEL, e as séries derivadas deles, seguem a Open Database License (ODbL) 1.0.
 
 ## Contribuir
 
-Valem as regras do [CONTRIBUTING.md do asymptora/dados](https://github.com/asymptora/dados/blob/main/CONTRIBUTING.md).
+Achou um erro na conta ou no texto? Abra uma [issue](https://github.com/asymptora/metodos/issues) com o notebook, a
+seção e o que esperava. Para mudar código ou texto, valem as regras do
+[CONTRIBUTING.md do asymptora/dados](https://github.com/asymptora/dados/blob/main/CONTRIBUTING.md).
+
+Contato: contact@asymptora.com.
