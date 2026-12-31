@@ -61,9 +61,9 @@ Nenhum notebook entra na `main` sem que o outro autor o execute na própria máq
 
 | Notebook | Versão | Quem refez | Data | Resultado |
 |---|---|---|---|---|
-| Preço | 1.0 | Janaína Cazuza | a registrar | |
-| Hidrologia | 1.0 | Janaína Cazuza | a registrar | |
-| SIN no dia | 1.0 | Janaína Cazuza | a registrar | |
+| Preço | 1.0 | Janaína Cazuza | 30/12/2026 | No commit `f941715`, os números coincidem. No texto, pediu a fonte da diferença entre CMO e PLD e a contagem das horas fora do piso. |
+| Hidrologia | 1.0 | Janaína Cazuza | 30/12/2026 | No commit `f941715`, os números coincidem. No texto, corrigiu a leitura da Figura 1 e pediu a fonte de uma frase, que saiu. |
+| SIN no dia | 1.0 | Janaína Cazuza | 30/12/2026 | No commit `f941715`, os números coincidem. No texto, corrigiu as datas da seção 7.1. |
 
 ## Licenças
 
