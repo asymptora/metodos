@@ -1,12 +1,12 @@
 {
-  "conferido_em": "2026-12-31T18:31:02-03:00",
-  "origem": "arquivos calculados",
+  "conferido_em": "2026-12-31T23:10:11-03:00",
+  "origem": "site no ar",
   "tolerancia": 1e-06,
   "notebooks": [
     {
       "notebook": "preco",
       "dia": "2026-12-30",
-      "commit_dos_dados": "9add6acdfd39e00a374b9e5c6b9738ab65197aa3",
+      "commit_dos_dados": "b33ef7ad1d2bcecda5c6bfaa74d074f61019db4a",
       "situacao": "igual",
       "valores": 8091,
       "maior_diferenca": 4.993807607434064e-07
@@ -14,7 +14,7 @@
     {
       "notebook": "operacao-e-rede",
       "dia": "2026-12-29",
-      "commit_dos_dados": "9add6acdfd39e00a374b9e5c6b9738ab65197aa3",
+      "commit_dos_dados": "b33ef7ad1d2bcecda5c6bfaa74d074f61019db4a",
       "situacao": "igual",
       "valores": 2860,
       "maior_diferenca": 5.000000129484761e-07
@@ -22,7 +22,7 @@
     {
       "notebook": "hidrologia",
       "dia": "2026-12-30",
-      "commit_dos_dados": "9add6acdfd39e00a374b9e5c6b9738ab65197aa3",
+      "commit_dos_dados": "b33ef7ad1d2bcecda5c6bfaa74d074f61019db4a",
       "situacao": "igual",
       "valores": 10961,
       "maior_diferenca": 4.997875393542017e-07
@@ -30,7 +30,7 @@
     {
       "notebook": "distribuicao",
       "dia": null,
-      "commit_dos_dados": "9add6acdfd39e00a374b9e5c6b9738ab65197aa3",
+      "commit_dos_dados": "b33ef7ad1d2bcecda5c6bfaa74d074f61019db4a",
       "situacao": "igual",
       "valores": 537,
       "maior_diferenca": 4.943118412370495e-07
@@ -57,8 +57,8 @@
     {
       "notebook": "preco",
       "nome": "Preço capturado, solar, Nordeste, 30 dias",
-      "na_tela": 57.598008,
-      "refeito": 57.598008303029744,
+      "na_tela": 57.598001,
+      "refeito": 57.5980011097973,
       "unidade": "R$/MWh",
       "casas": 2,
       "fim": "2026-12-30"
@@ -75,8 +75,8 @@
     {
       "notebook": "operacao-e-rede",
       "nome": "Corte eólico e solar em 30 dias",
-      "na_tela": 2640.837817,
-      "refeito": 2640.837817,
+      "na_tela": 2642.519219,
+      "refeito": 2642.519219,
       "unidade": "GWh",
       "casas": 0,
       "fim": "2026-12-29"
@@ -84,8 +84,8 @@
     {
       "notebook": "hidrologia",
       "nome": "Energia armazenada do SIN",
-      "na_tela": 61.124125,
-      "refeito": 61.1241245571572,
+      "na_tela": 61.282473,
+      "refeito": 61.282473116257776,
       "unidade": "%",
       "casas": 1,
       "fim": "2026-12-30"
@@ -93,8 +93,8 @@
     {
       "notebook": "hidrologia",
       "nome": "Afluência do SE/CO em 30 dias",
-      "na_tela": 133.490247,
-      "refeito": 133.49024655597648,
+      "na_tela": 132.893821,
+      "refeito": 132.8938214451496,
       "unidade": "% da MLT",
       "casas": 0,
       "fim": "2026-12-30"
