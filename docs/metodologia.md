@@ -19,6 +19,11 @@ escolhas próprias de cada pergunta estão no notebook dela.
   commit, sim.
 - **O que não resolve.** O notebook fica parado naquela versão. A
   [conferência diária](../README.md#conferência-diária-com-o-site) cobre o que muda depois.
+- **As datas do SIN no dia.** O notebook refaz os dias fechados de 28/12/2026 em diante, com os dados do commit que o
+  arquivo de cada dia declara (`commit_dos_dados`). Com outro commit, os valores diferem, porque a fonte os revisou.
+  Nos dias de antes, o quadro de revisões do site tem menos de sete linhas, e a comparação para: o ONS só publica a
+  energia final dos cortes desde 23/12/2026, e a primeira publicação de um dia anterior não foi vista com esse campo.
+  A conferência diária usa sempre o último dia fechado, e isso não a afeta.
 
 ## 3. A tolerância é a do arredondamento
 
