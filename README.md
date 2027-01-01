@@ -35,9 +35,9 @@ mantém também é dito.
 | [Distribuição](notebooks/distribuicao.ipynb) | A qualidade do fornecimento está dentro do limite regulado? | A média do Brasil cabe no limite, e 23,0% dos consumidores estavam em conjuntos que não cabiam em 2025 | A posição de cada estado depende do período |
 | [SIN no dia](notebooks/sin-no-dia.ipynb) | O que aconteceu em 29/12/2026, e quão incomum foi? | O preço no piso nas 24 horas e o reservatório muito acima da mediana | A posição do corte, que a fonte ainda revisa |
 
-Os números são da versão 1.0, com os dados de 30/12/2026. Operação e rede e Distribuição são de Janaína Cazuza;
-Preço e Hidrologia, de Higor Cazuza; SIN no dia, dos dois. São trabalhos descritivos e exploratórios: nenhuma
-hipótese foi registrada antes de ver os dados, e nenhum deles afirma causa.
+Os números são da versão 1.1, com os dados de 30/12/2026. Preço não mudou desde a 1.0. Operação e rede e
+Distribuição são de Janaína Cazuza; Preço e Hidrologia, de Higor Cazuza; SIN no dia, dos dois. São trabalhos
+descritivos e exploratórios: nenhuma hipótese foi registrada antes de ver os dados, e nenhum deles afirma causa.
 
 O motivo de cada escolha de método está em [`docs/metodologia.md`](docs/metodologia.md).
 
@@ -105,6 +105,11 @@ Um teste de hipótese só é confirmatório quando a pergunta, os dados e a regr
 
 Cada notebook vale para a versão dos dados escrita nele. Notebook publicado não muda em silêncio: uma mudança sai como versão nova deste repositório, `vN.N`, com o que mudou.
 
+| Versão | Data | O que mudou |
+|---|---|---|
+| 1.0 | 31/12/2026 | Primeira publicação dos cinco notebooks |
+| 1.1 | 02/01/2027 | Hidrologia compara a afluência em 365 dias, o período que o site mostra. SIN no dia compara o corte com os 30 dias anteriores e aceita versões novas de um dia. Operação e rede confere a faixa do corte e a da parcela cortada, e troca a hora de geração suspeita pela mediana da mesma hora nos três dias de cada lado. Distribuição separa o Distrito Federal dos 26 estados. Os dados são os mesmos da 1.0, e nenhum resultado do texto muda de valor; em Distribuição, a contagem passa a separar o Distrito Federal |
+
 ## Conferência pelo outro autor
 
 Nenhum notebook entra na `main` sem que o outro autor o execute na própria máquina e revise o cálculo e o texto. É conferência interna, e não revisão por pares.
@@ -116,6 +121,10 @@ Nenhum notebook entra na `main` sem que o outro autor o execute na própria máq
 | SIN no dia | 1.0 | Janaína Cazuza | 30/12/2026 | No commit `f941715`, os números coincidem. No texto, corrigiu as datas da seção 7.1. |
 | Operação e rede | 1.0 | Higor Cazuza | 31/12/2026 | No commit `a53223b`, os números coincidem. No texto, pediu cinco ajustes, entre eles o teste dos três campos do corte em 365 dias. |
 | Distribuição | 1.0 | Higor Cazuza | 31/12/2026 | No commit `a53223b`, os números coincidem. Sem ajuste no texto. Os itens do Prodist não foram conferidos no original. |
+| Hidrologia | 1.1 | Janaína Cazuza | 01/01/2027 | No commit `1e5b298`, os números coincidem. Sem ajuste no texto. |
+| SIN no dia | 1.1 | Janaína Cazuza | 01/01/2027 | No commit `1e5b298`, os números coincidem. Sem ajuste no texto. |
+| Operação e rede | 1.1 | Higor Cazuza | 01/01/2027 | No commit `629ad96`, os números coincidem. |
+| Distribuição | 1.1 | Higor Cazuza | 01/01/2027 | No commit `629ad96`, os números coincidem. Itens do Prodist conferidos no original, versão 14. |
 
 ## Onde está cada coisa
 
