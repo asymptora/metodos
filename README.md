@@ -108,7 +108,7 @@ Cada notebook vale para a versão dos dados escrita nele. Notebook publicado nã
 | Versão | Data | O que mudou |
 |---|---|---|
 | 1.0 | 31/12/2026 | Primeira publicação dos cinco notebooks |
-| 1.1 | 02/01/2027 | Hidrologia compara a afluência em 365 dias, o período que o site mostra. SIN no dia compara o corte com os 30 dias anteriores e aceita versões novas de um dia. Operação e rede confere a faixa do corte e a da parcela cortada, e troca a hora de geração suspeita pela mediana da mesma hora nos três dias de cada lado. Distribuição separa o Distrito Federal dos 26 estados. Os dados são os mesmos da 1.0, e nenhum resultado do texto muda de valor; em Distribuição, a contagem passa a separar o Distrito Federal |
+| 1.1 | 01/01/2027 | Hidrologia compara a afluência em 365 dias, o período que o site mostra. SIN no dia compara o corte com os 30 dias anteriores e aceita versões novas de um dia. Operação e rede confere a faixa do corte e a da parcela cortada, e troca a hora de geração suspeita pela mediana da mesma hora nos três dias de cada lado. Distribuição separa o Distrito Federal dos 26 estados. Os dados são os mesmos da 1.0, e nenhum resultado do texto muda de valor; em Distribuição, a contagem passa a separar o Distrito Federal |
 
 ## Conferência pelo outro autor
 

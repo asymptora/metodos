@@ -3,7 +3,7 @@ message: "Se usar estes notebooks, cite a versão que usou."
 type: software
 title: "Asymptora: métodos. Notebooks que refazem os números dos painéis do setor elétrico brasileiro"
 version: "1.1"
-date-released: 2027-01-02
+date-released: 2027-01-01
 authors:
   - family-names: Cazuza
     given-names: Higor
