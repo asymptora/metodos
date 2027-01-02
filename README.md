@@ -10,7 +10,8 @@ resultado com o site e mede o quanto a conclusão depende das escolhas feitas.
 **In English.** Five notebooks that recompute, from public data and without the website's code, the figures shown
 on Asymptora's panels of the Brazilian power sector. Each one states a question, rewrites the formulas, compares
 every value with the published one and tests how far the conclusion depends on the choices made. The repository
-also holds the preregistration of our first confirmatory study. The notebooks are in Portuguese.
+also holds the preregistration of our first confirmatory study. The notebooks are in Portuguese. There is a
+[guide in English](README.en.md).
 
 Copyright (c) 2026 Higor Cazuza e Janaína Cazuza.
 
