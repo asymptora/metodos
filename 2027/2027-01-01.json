@@ -1,0 +1,121 @@
+{
+  "conferido_em": "2027-01-01T23:13:51-03:00",
+  "origem": "site no ar",
+  "tolerancia": 1e-06,
+  "notebooks": [
+    {
+      "notebook": "preco",
+      "dia": "2026-12-31",
+      "commit_dos_dados": "8a3a3dd5497f0e45e0142f442ee0818afa1f7576",
+      "situacao": "igual",
+      "valores": 8091,
+      "maior_diferenca": 4.993807607434064e-07
+    },
+    {
+      "notebook": "operacao-e-rede",
+      "dia": "2026-12-30",
+      "commit_dos_dados": "8a3a3dd5497f0e45e0142f442ee0818afa1f7576",
+      "situacao": "igual",
+      "valores": 2870,
+      "maior_diferenca": 5.000000129484761e-07
+    },
+    {
+      "notebook": "hidrologia",
+      "dia": "2026-12-31",
+      "commit_dos_dados": "8a3a3dd5497f0e45e0142f442ee0818afa1f7576",
+      "situacao": "igual",
+      "valores": 10963,
+      "maior_diferenca": 4.997875393542017e-07
+    },
+    {
+      "notebook": "distribuicao",
+      "dia": null,
+      "commit_dos_dados": "8a3a3dd5497f0e45e0142f442ee0818afa1f7576",
+      "situacao": "igual",
+      "valores": 537,
+      "maior_diferenca": 4.943118412370495e-07
+    },
+    {
+      "notebook": "sin-no-dia",
+      "dia": "2026-12-30",
+      "commit_dos_dados": "27a0d5f096f2738f25d6c56c3c6ddca6c957568a",
+      "situacao": "igual",
+      "valores": 188,
+      "maior_diferenca": 4.66378857311156e-07
+    }
+  ],
+  "numeros": [
+    {
+      "notebook": "preco",
+      "nome": "PLD médio, Nordeste, 30 dias",
+      "na_tela": 65.959708,
+      "refeito": 65.95970833333332,
+      "unidade": "R$/MWh",
+      "casas": 2,
+      "fim": "2026-12-31"
+    },
+    {
+      "notebook": "preco",
+      "nome": "Preço capturado, solar, Nordeste, 30 dias",
+      "na_tela": 57.601055,
+      "refeito": 57.60105532859863,
+      "unidade": "R$/MWh",
+      "casas": 2,
+      "fim": "2026-12-31"
+    },
+    {
+      "notebook": "operacao-e-rede",
+      "nome": "Menor carga líquida do dia",
+      "na_tela": 39.689652,
+      "refeito": 39.689652,
+      "unidade": "GW",
+      "casas": 1,
+      "fim": "2026-12-30"
+    },
+    {
+      "notebook": "operacao-e-rede",
+      "nome": "Corte eólico e solar em 30 dias",
+      "na_tela": 2678.378877,
+      "refeito": 2678.378877,
+      "unidade": "GWh",
+      "casas": 0,
+      "fim": "2026-12-30"
+    },
+    {
+      "notebook": "hidrologia",
+      "nome": "Energia armazenada do SIN",
+      "na_tela": 61.263624,
+      "refeito": 61.26362420113314,
+      "unidade": "%",
+      "casas": 1,
+      "fim": "2026-12-31"
+    },
+    {
+      "notebook": "hidrologia",
+      "nome": "Afluência do SE/CO em 30 dias",
+      "na_tela": 132.498815,
+      "refeito": 132.49881485787031,
+      "unidade": "% da MLT",
+      "casas": 0,
+      "fim": "2026-12-31"
+    },
+    {
+      "notebook": "distribuicao",
+      "nome": "DEC do Brasil em 12 meses",
+      "na_tela": 9.078522,
+      "refeito": 9.078521919889104,
+      "unidade": "horas",
+      "casas": 1,
+      "fim": "2026-07-31"
+    },
+    {
+      "notebook": "distribuicao",
+      "nome": "Consumidores acima do limite de DEC",
+      "na_tela": 22.96727,
+      "refeito": 22.967269663052345,
+      "unidade": "% dos consumidores",
+      "casas": 1,
+      "fim": "2025-12-31"
+    }
+  ]
+}
